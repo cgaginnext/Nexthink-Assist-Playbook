@@ -915,6 +915,37 @@
       page-break-after: always;
     }
   }
+
+  /* ============================================================ COMPACT LAYOUT */
+  .page-wrapper { padding: 1rem 1.5rem 3rem; }
+  .hero { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; row-gap: 2px; text-align: left; padding: 14px 20px; margin-bottom: 0.75rem; }
+  .hero .hero-badge { grid-area: 1 / 1; margin: 0; font-size: 10px; padding: 3px 10px; }
+  .hero h1 { grid-area: 1 / 2; margin: 0; font-size: 20px; line-height: 1.2; }
+  .hero .lang-switch { grid-area: 1 / 3; position: static; }
+  .hero > p:not(.hero-meta) { grid-area: 2 / 1 / 3 / 4; max-width: none; margin: 0; font-size: 12.5px; }
+  .hero .hero-meta { grid-area: 3 / 1 / 4 / 4; margin: 0; font-size: 11px; }
+  .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 0.75rem; }
+  .topbar .nav-strip { margin: 0; justify-content: flex-start; flex: 0 0 auto; }
+  .topbar .search-wrap { margin: 0; flex: 1 1 220px; min-width: 200px; }
+  .nav-btn { padding: 6px 12px; }
+  .subnav { margin-bottom: 0.6rem; }
+  .content-card { padding: 1rem 1.25rem; }
+  .section-title { font-size: 17px; margin-bottom: 0.15rem; }
+  .section-sub { margin-bottom: 0.6rem; font-size: 13px; }
+  .filter-strip { gap: 5px; margin-bottom: 0.6rem; }
+  .filter-btn { padding: 3px 10px; font-size: 11.5px; }
+  .pack-notes { margin-top: 1.25rem; display: grid; gap: 8px; }
+  .pack-note, .pack-notes .pack-note { font-size: 12px; line-height: 1.5; color: var(--color-text-secondary); background: var(--nx-blue-light); border-left: 3px solid var(--nx-blue); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 0.6rem 0.9rem; margin: 0; }
+  .pack-note p { margin: 0; }
+  @media (max-width: 760px) {
+    .topbar { flex-direction: column; align-items: stretch; gap: 8px; }
+    .topbar .nav-strip { justify-content: center; }
+    .topbar .search-wrap { flex: 0 0 auto; min-width: 0; }
+    .hero { grid-template-columns: 1fr auto; padding: 12px 14px; }
+    .hero .hero-badge { display: none; }
+    .hero h1 { grid-area: 1 / 1; font-size: 17px; }
+    .hero .lang-switch { grid-area: 1 / 2; }
+  }
 </style>
 </head>
 <body>
@@ -932,9 +963,10 @@
     <p class="hero-meta"><span data-i18n="updated">Last updated on</span> <span class="js-date">26.11.2026</span> &nbsp;·&nbsp; <i class="ti ti-message-2"></i> <a href="https://github.com/cgaginnext/Nexthink-Assist-Playbook/issues/new?title=Playbook%20feedback&body=Prompt%20or%20section%3A%20%0A%0AFeedback%3A%20" target="_blank" rel="noopener noreferrer" data-i18n="fb.link">Send feedback</a> <span data-i18n="fb.csm">or contact your Nexthink CSM</span></p>
   </div>
 
+  <div class="topbar">
   <nav class="nav-strip" role="navigation" aria-label="Sections" data-i18n-aria="aria.nav">
-    <button class="nav-btn active" data-section="start" onclick="showSection('start', this)"><i class="ti ti-rocket"></i> <span data-i18n="nav.start">Getting started</span></button>
-    <button class="nav-btn" data-section="prompts" onclick="showSection('prompts', this)"><i class="ti ti-message-bolt"></i> <span data-i18n="nav.prompts">Prompt packs</span></button>
+    <button class="nav-btn" data-section="start" onclick="showSection('start', this)"><i class="ti ti-rocket"></i> <span data-i18n="nav.start">Getting started</span></button>
+    <button class="nav-btn active" data-section="prompts" onclick="showSection('prompts', this)"><i class="ti ti-message-bolt"></i> <span data-i18n="nav.prompts">Prompt packs</span></button>
     <button class="nav-btn" data-section="tasks" onclick="showSection('tasks', this)"><i class="ti ti-clock-play"></i> <span data-i18n="nav.tasks">Scheduled tasks</span></button>
     <button class="nav-btn" data-section="faq" onclick="showSection('faq', this)"><i class="ti ti-help"></i> <span data-i18n="nav.faq">FAQ</span></button>
     <button class="nav-btn" data-section="favorites" onclick="showSection('favorites', this)"><i class="ti ti-star"></i> <span data-i18n="nav.fav">Favorites</span> <span id="fav-count-badge" class="nav-badge empty">0</span></button>
@@ -946,9 +978,7 @@
     <input type="text" id="global-search" placeholder="Search across all prompts…" data-i18n-ph="search.ph" autocomplete="off" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Escape'){clearSearch()}">
     <button class="search-clear" onclick="clearSearch()" title="Clear search" data-i18n-title="search.clear" tabindex="-1"><i class="ti ti-x"></i></button>
   </div>
-  <p style="font-size:12px;color:var(--color-text-tertiary);margin:-0.75rem 0 1.25rem;">
-    <span data-i18n-html="ph.note"><span class="placeholder-tag" style="font-size:10px;">[like this]</span> marks a value to fill in before pasting — it won't be replaced automatically.</span>
-  </p>
+  </div>
 
   <!-- SEARCH RESULTS (hidden until query) -->
   <div id="section-search" class="section">
@@ -962,7 +992,7 @@
   </div>
 
   <!-- GETTING STARTED -->
-  <div id="section-start" class="section active">
+  <div id="section-start" class="section">
     <div class="content-card">
       <h2 class="section-title" data-i18n="h.prompt">How to prompt effectively</h2>
       <p class="section-sub" data-i18n-html="gs.1">Follow this path to get the most from Nexthink Workspace — from first query to expert co-pilot.</p>
@@ -1040,7 +1070,7 @@
   </div>
 
   <!-- PROMPT PACKS (with Deep investigation, Business value, Acting at scale as sub-views) -->
-  <div id="section-prompts" class="section">
+  <div id="section-prompts" class="section active">
     <div class="tip-box lang-note"><p data-i18n-html="note.en">Prompts and scheduled tasks are available in English only. When you copy a prompt, an instruction is added so the answer comes back in your language.</p></div>
     <div class="subnav" role="tablist" aria-label="Prompt library views" data-i18n-aria="aria.packs">
       <button class="subnav-btn active" data-pane="packs" role="tab" onclick="showPane('prompts','packs')"><i class="ti ti-message-bolt"></i> <span data-i18n="nav.prompts">Prompt packs</span></button>
@@ -1052,7 +1082,7 @@
 <div id="pane-packs" class="subpane active">
     <div class="content-card">
       <h2 class="section-title" data-i18n="h.packs">Ready-to-use prompt packs</h2>
-      <p class="section-sub" data-i18n="ui.packs.sub">Copy and paste any of these directly into Nexthink Workspace.</p>
+      <p class="section-sub"><span data-i18n="ui.packs.sub">Copy and paste any of these directly into Nexthink Workspace.</span> <span data-i18n-html="ph.note"><span class="placeholder-tag" style="font-size:10px;">[like this]</span> marks a value to fill in before pasting — it won't be replaced automatically.</span></p>
       <div class="filter-strip">
 		  <button class="filter-btn active" onclick="filterPrompts('all', this)"><span data-i18n="flt.all">All</span></button>
 
@@ -1132,12 +1162,13 @@
 			<i class="ti ti-chart-bar"></i> <span data-i18n="flt.analytics">Analytics & Steering</span>
 		  </button>
 		</div>
-      <div class="tip-box">
+      <div id="prompt-pack-list"></div>
+      <div class="pack-notes">
+        <div class="pack-note">
         <p data-i18n-html="ui.periph"><strong>About the peripheral & call-quality prompts (microphones, cameras, speakers, drivers):</strong> they run on your existing DEX telemetry, but they reach their full depth — model- and driver-level breakdowns, poor-session correlation — once the <strong>Collaboration Experience</strong> module is enabled.</p>
       </div>
-
-      <p data-i18n-html="ui.schednote" style="font-size:12px;color:var(--color-text-tertiary);margin:-0.25rem 0 1rem;"><i class="ti ti-clock-play"></i> Prompts marked <em>Available as a scheduled task</em> have a ready-made version in <a href="#" onclick="goTo('tasks','library');return false;" style="color:var(--nx-blue-dark)">Scheduled tasks</a>.</p>
-      <div id="prompt-pack-list"></div>
+        <p class="pack-note" data-i18n-html="ui.schednote" ><i class="ti ti-clock-play"></i> Prompts marked <em>Available as a scheduled task</em> have a ready-made version in <a href="#" onclick="goTo('tasks','library');return false;" style="color:var(--nx-blue-dark)">Scheduled tasks</a>.</p>
+      </div>
     </div>
   </div>
 
@@ -3958,7 +3989,7 @@ function escapeHtml(s) {
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-let _lastSection = 'start';
+let _lastSection = 'prompts';
 let _lastNavBtn  = null;
 
 function handleSearch(query) {
