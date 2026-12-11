@@ -1100,6 +1100,11 @@ body.support-mode .hero h1.hero-sup-h{display:block}
 body.support-mode .hero p.hero-sup-p{display:block}
 .hero-sup-h i{color:#6ff0e4}
 .device-box .my-menu{flex:0 0 auto}
+.hero .hero-sup-badge{display:none}
+body.support-mode .hero .hero-badge:not(.hero-sup-badge){display:none}
+body.support-mode .hero .hero-sup-badge{display:inline-flex;background:rgba(0,200,180,.2);color:#6ff0e4;border-color:rgba(0,200,180,.5)}
+@media (max-width:760px){body.support-mode .hero .hero-sup-badge{display:none}}
+@media (min-width:761px){.hero-sup-h{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -1108,8 +1113,9 @@ body.support-mode .hero p.hero-sup-p{display:block}
 
   <div class="hero">
     <div class="hero-badge"><i class="ti ti-cpu"></i> Nexthink Workspace</div>
+    <div class="hero-badge hero-sup-badge"><i class="ti ti-headset"></i> Nexthink Support</div>
     <h1>Progressive Prompt Playbook</h1>
-    <h1 class="hero-sup-h"><i class="ti ti-stethoscope"></i> <span data-i18n="sup.title">Device Troubleshooter — Support mode</span></h1>
+    <h1 class="hero-sup-h"><i class="ti ti-stethoscope"></i> Device Troubleshooter</h1>
     <div class="lang-switch"><label class="mode-switch" title="Device Troubleshooter"><input type="checkbox" id="mode-toggle" onchange="setSupportMode(this.checked)"><span class="slider"></span><span data-i18n="sup.switch">Support mode</span></label><i class="ti ti-world"></i>
       <select id="lang-select" onchange="setLang(this.value)" aria-label="Language" data-i18n-aria="aria.lang" data-i18n-title="lang.tip" title="Prompts are copied with a reply-language instruction">
         <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="de">Deutsch</option>
